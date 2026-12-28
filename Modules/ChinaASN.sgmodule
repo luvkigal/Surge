@@ -1,0 +1,7 @@
+#!name=ChinaASN | ASN 分流
+#!desc=按自治系统匹配，不主动解析域名。和 ChinaCIDR 通常选一个即可。启用前请填写 policy。
+#!arguments=policy
+#!arguments-desc=填写当前配置中已有的策略或策略组名称。直连可填 DIRECT。
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/luvkigal/Surge/main/Rules/ChinaASN.list,{{{policy}}},no-resolve,update-interval=3600

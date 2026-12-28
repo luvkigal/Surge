@@ -1,0 +1,7 @@
+#!name=PayPal | 域名分流
+#!desc=覆盖 PayPal、PayPal.Me 和付款页资源。启用前请填写 policy。
+#!arguments=policy
+#!arguments-desc=填写当前配置中已有的策略或策略组名称。直连可填 DIRECT。
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/luvkigal/Surge/main/Rules/PayPal.list,{{{policy}}},update-interval=3600

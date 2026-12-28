@@ -1,0 +1,7 @@
+#!name=Telegram | 域名与网段
+#!desc=域名加官方 IPv4 / IPv6 网段，与 TelegramASN 二选一。启用前请填写 policy。
+#!arguments=policy
+#!arguments-desc=填写当前配置中已有的策略或策略组名称。直连可填 DIRECT。
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/luvkigal/Surge/main/Rules/Telegram.list,{{{policy}}},no-resolve,update-interval=3600

@@ -1,0 +1,20 @@
+# PayPal 支付、登录、API 与静态资源
+# 来源和许可见本目录 README.md。
+
+# 账户、支付与 PayPal.Me
+DOMAIN-SUFFIX,paypal.com
+DOMAIN-SUFFIX,paypal.me
+DOMAIN-SUFFIX,paypalobjects.com
+DOMAIN-SUFFIX,paypal-mktg.com
+DOMAIN-SUFFIX,paypal-status.com
+DOMAIN-SUFFIX,paypal-community.com
+
+# 地区入口
+DOMAIN-SUFFIX,paypal.cn
+DOMAIN-SUFFIX,paypal.com.cn
+DOMAIN-SUFFIX,paypal.hk
+DOMAIN-SUFFIX,paypal.com.hk
+DOMAIN-SUFFIX,paypal.com.sg
+DOMAIN-SUFFIX,paypal.jp
+DOMAIN-SUFFIX,paypal.ca
+DOMAIN-SUFFIX,paypal.us

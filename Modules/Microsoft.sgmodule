@@ -1,0 +1,7 @@
+#!name=Microsoft | 域名分流
+#!desc=包含账户与办公服务。不包含 GitHub 与 npm 的专用域名。启用前请填写 policy。
+#!arguments=policy
+#!arguments-desc=填写当前配置中已有的策略或策略组名称。直连可填 DIRECT。
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/luvkigal/Surge/main/Rules/Microsoft.list,{{{policy}}},update-interval=3600
