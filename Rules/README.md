@@ -1,6 +1,6 @@
-# 中国大陆、PayPal、Microsoft 和 Telegram 分流规则
+# Surge 规则集目录
 
-本批规则于 2026-12-28 整理，按需手动更新。Surge 只从本仓库读取已发布的版本。
+点击规则集名称可查看对应文件。条数仅统计规则行，不含空行和注释。规则按需手动更新，Surge 读取本仓库已发布的版本。
 
 [查看接入示例和模块链接](../README.md)
 
@@ -8,6 +8,9 @@
 
 | 规则集 | 条数 | 用途 |
 | --- | ---: | --- |
+| [Meta](Meta.list) | 21 | Facebook、Instagram、Threads、Messenger、WhatsApp、Meta AI 和 Quest。适合让这些服务共用一个策略组。 |
+| [OpenAI](OpenAI.list) | 5 | ChatGPT 网页与应用、OpenAI API、静态资源及文件上传与下载。 |
+| [Google](Google.list) | 233 | 搜索、Gmail、云端硬盘、地图和 Google Play，也包含 Gemini、AI Studio、NotebookLM、YouTube 和 YouTube Music。视频流和缩略图使用同一策略。 |
 | [PayPal](PayPal.list) | 14 | 支付页、账户、接口、静态资源与地区入口。按域名后缀匹配，避免匹配名称中恰好带有 PayPal 的第三方站点。 |
 | [Microsoft](Microsoft.list) | 142 | 登录、Microsoft 365、Teams、OneDrive、Bing、Copilot、Windows、Azure、开发工具及 Xbox。保留 GitHub、npm 的专用域名给其他规则，避免笼统匹配共享云服务域名。 |
 | [Telegram](Telegram.list) | 29 | 15 个域名后缀和官方的 9 段 IPv4、5 段 IPv6。建议优先使用。 |
@@ -22,10 +25,19 @@
 - 网段与 ASN 使用 `no-resolve`，不会为匹配主动发起 DNS 查询。只有域名且还没有解析结果时，请靠域名规则分流。
 - 如主配置对部分域名已有特殊处理，安装模块后请检查规则优先级。模块仅引用对应规则集，不包含节点、证书、脚本或解密配置。
 
+<!--
+新增规则集时，同步更新「选择规则」表格和下方的「数据处理」说明。「选择规则」中每个文件占一行，名称链接到同目录下的规则文件。
+| [规则集名](相对路径) | 条数 | 简述覆盖范围，必要时说明与其他规则集的区别或搭配方式。 |
+更新、改名或删除规则文件时，同步核对链接、条数和用途。条数不计空行和注释，四位及以上使用千位分隔符。
+-->
+
 ## 数据处理
 
 | 规则集 | 处理方式 |
 | --- | --- |
+| Meta | 按服务整理域名后缀，包括短链接、图片和视频资源域名。 |
+| OpenAI | 主要服务和文件资源按域名后缀匹配，`cdn.openaimerge.com` 使用精确匹配。 |
+| Google | 合并各地区的搜索域名、Google API、Gemini 及 YouTube 相关域名。用 `googlevideo.com` 和 `ytimg.com` 匹配视频流与缩略图。 |
 | China | 提取有效域名，去掉 DNS 地址、重复项和已被上级后缀覆盖的条目。`.cn` 的逻辑规则排除了本仓库 Google、Microsoft、PayPal 的 18 个地区后缀。 |
 | ChinaCIDR | 将 IPv4 和 IPv6 路由前缀分别转换为 `IP-CIDR` 与 `IP-CIDR6`。 |
 | ChinaASN | 汇总运营商、教育科研网与其他网络编号，去重并排除 AS45102、AS142111 和 AS24424，以减少跨境网络和 Google 服务误匹配。 |
