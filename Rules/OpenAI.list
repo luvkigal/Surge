@@ -1,0 +1,10 @@
+# ChatGPT & OpenAI
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,openai.com
+
+# Assets & uploads
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+
+# CDN
+DOMAIN,cdn.openaimerge.com
